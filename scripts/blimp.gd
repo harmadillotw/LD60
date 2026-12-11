@@ -22,6 +22,7 @@ func _ready() -> void:
 	rotation_degrees = -90
 	moving = true
 	height = Global.map_configs[Global.current_map].start_height
+	#height = 2000
 	d_rotation = 0
 	d_speed = 0
 	d_boyancy = 0
@@ -29,6 +30,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if moving:
+		# update blimp position
 		var d_velocity = direction * d_speed * SPEED
 		var w_velocity = wind_direction * wind_speed 
 		velocity = d_velocity + w_velocity
@@ -37,6 +39,7 @@ func _physics_process(delta: float) -> void:
 		set_direction(rotation_degrees) 
 		height += d_boyancy * delta
 	
+		#Check the blimp has reached it's destination.
 		var collision = move_and_collide(velocity * delta)
 		if collision:
 			moving = false

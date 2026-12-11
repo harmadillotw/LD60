@@ -32,31 +32,35 @@ func _init_noise():
 func generate_height_map():
 	height_map.clear()
 	randomize()
-	noise.seed = randi()
+	#noise.seed = randi()
+	noise.seed = 1
 	print(str(noise.seed))
 	print("start generation")
 	var max =0
-	var min =0
-	var testmap = noise.get_image(1920,1080,false,false,false)
+	var min =-1
+	var testmap = noise.get_image(1920,1080,false,false,true)
 	#testmap.resize(1920,1080)
-	testmap.save_png("res://kel_test.png")
+	#testmap.save_png("res://kel_test.png")
 
 	var testout = Image.create(1920,1080, false,Image.FORMAT_RGB8)
 	for x in 1920:
 		for y in 1080:
-			var value = (testmap.get_pixel(x,y).r8 )
-			
-
+			var value : float = (testmap.get_pixel(x,y).r8 )
+			value = (value/255) *200
+			#if value == 0:
+			#	testout.set_pixel(x,y,Color.from_rgba8(255,0,0))
+			#else:
+			testout.set_pixel(x,y,Color.from_rgba8(value,value,value))
 			#var out_value = value
-			if value < min:
+			if value < min || min == -1:
 				min = value
 			if value > max:
 				max = value
-			var pic_color : int = (value -10) / 10
-			if pic_color < Global.color_height.size() -1:
-				testout.set_pixel(x,y,Global.color_height[pic_color])			
-			else:
-				testout.set_pixel(x,y,Global.color_height[Global.color_height.size() -1])
+			#var pic_color : int = (value -10) / 10
+			#if pic_color < Global.color_height.size() -1:
+			#	testout.set_pixel(x,y,Global.color_height[pic_color])			
+			#else:
+			#	testout.set_pixel(x,y,Global.color_height[Global.color_height.size() -1])
 	Global.current_gen_map = testout
 	#sprite.texture = ImageTexture.create_from_image(image)
 	sprite.texture = ImageTexture.create_from_image(testout)
@@ -135,7 +139,7 @@ func generate_height_map():
 			
 func _save_to_file():
 	var image := Image.new()
-	image.create(width,height, false,Image.FORMAT_RGB8)
+	Image.create(width,height, false,Image.FORMAT_RGB8)
 	print("gen" + str(image.get_width()) + "," + str(image.get_height()))
 	var buffer:= PackedByteArray()
 	buffer.resize(width * height * 3)

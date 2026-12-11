@@ -5,6 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://desib465feg32" path="res://scenes/terrain_generator.tscn" id="3_0kdh5"]
 [ext_resource type="Texture2D" uid="uid://cksu44v0vsaw5" path="res://images/map1.png" id="3_i331m"]
 [ext_resource type="FontFile" uid="uid://lxme4vxy5din" path="res://font/Rosemartin-3lpDM.otf" id="5_0kdh5"]
+[ext_resource type="Texture2D" uid="uid://c55b68itkxt0m" path="res://images/load_3.png" id="6_2525w"]
+[ext_resource type="Texture2D" uid="uid://dkgcrrf38ppik" path="res://images/load_2.png" id="7_6vkx6"]
+[ext_resource type="Texture2D" uid="uid://dnlyx2yg7smy8" path="res://images/load_1.png" id="8_u6lbi"]
+[ext_resource type="PackedScene" uid="uid://bll1adm1gqyo3" path="res://scenes/map_display.tscn" id="9_6vkx6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ipie"]
 bg_color = Color(0, 0, 0, 1)
@@ -15,13 +19,23 @@ bg_color = Color(0, 0, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_451e5"]
 bg_color = Color(0, 0, 0, 1)
 
-[node name="Node2D" type="Node2D" unique_id=1991061896 node_paths=PackedStringArray("level_select")]
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_5ipie"]
+frames = 3
+frame_0/texture = ExtResource("6_2525w")
+frame_1/texture = ExtResource("7_6vkx6")
+frame_1/duration = 1.0
+frame_2/texture = ExtResource("8_u6lbi")
+frame_2/duration = 1.0
+
+[node name="Node2D" type="Node2D" unique_id=1991061896 node_paths=PackedStringArray("level_select", "loading_panel", "map_display")]
 script = ExtResource("1_u7rsi")
 maps = Dictionary[String, Texture2D]({
 "map1": ExtResource("3_i331m"),
 "test": ExtResource("2_i331m")
 })
 level_select = NodePath("OptionButton")
+loading_panel = NodePath("LoadingPanel")
+map_display = NodePath("MapDisplay")
 
 [node name="TerrainGenerator" parent="." unique_id=1115272953 node_paths=PackedStringArray("textrec") instance=ExtResource("3_0kdh5")]
 textrec = NodePath("../Panel/TextureRect")
@@ -35,9 +49,9 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_5ipie")
 metadata/_edit_lock_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel" unique_id=2123908034]
+visible = false
 
 [node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1352730615]
-visible = false
 layout_mode = 0
 offset_left = 329.0
 offset_top = 192.0
@@ -55,37 +69,59 @@ theme_override_fonts/font = ExtResource("5_0kdh5")
 theme_override_font_sizes/font_size = 96
 text = "Dirigible"
 
+[node name="Button" type="Button" parent="Panel" unique_id=225630794]
+layout_mode = 0
+offset_left = 1021.0
+offset_top = 115.0
+offset_right = 1105.0
+offset_bottom = 159.0
+text = "Options"
+
+[node name="Button2" type="Button" parent="Panel" unique_id=249233429]
+layout_mode = 0
+offset_left = 898.0
+offset_top = 125.0
+offset_right = 951.0
+offset_bottom = 156.0
+text = "Menu"
+
+[node name="Button3" type="Button" parent="Panel" unique_id=1443747556]
+layout_mode = 0
+offset_left = 897.0
+offset_top = 74.0
+offset_right = 955.0
+offset_bottom = 105.0
+text = "splash"
+
 [node name="Label2" type="Label" parent="." unique_id=1094650934]
-visible = false
-offset_left = 555.0
-offset_top = 34.0
-offset_right = 704.0
-offset_bottom = 57.0
+offset_left = 634.0
+offset_top = 163.0
+offset_right = 783.0
+offset_bottom = 186.0
 text = "Generate new level"
 
 [node name="GenerateButton" type="Button" parent="." unique_id=147222169]
-visible = false
-offset_left = 560.0
-offset_top = 74.0
-offset_right = 693.0
-offset_bottom = 120.0
+offset_left = 825.0
+offset_top = 153.0
+offset_right = 958.0
+offset_bottom = 199.0
 text = "Generate"
 
 [node name="StartButton" type="Button" parent="." unique_id=182229221]
-offset_left = 540.0
-offset_top = 302.0
-offset_right = 729.0
-offset_bottom = 355.0
+offset_left = 255.0
+offset_top = 198.0
+offset_right = 444.0
+offset_bottom = 251.0
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_gdg1y")
 text = "Start
 "
 
 [node name="OptionButton" type="OptionButton" parent="." unique_id=1665923326]
-offset_left = 342.0
-offset_top = 302.0
-offset_right = 481.0
-offset_bottom = 355.0
+offset_left = 57.0
+offset_top = 198.0
+offset_right = 196.0
+offset_bottom = 251.0
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_451e5")
 selected = 0
@@ -98,21 +134,42 @@ popup/item_2/text = "Level 3"
 popup/item_2/id = 2
 
 [node name="Label" type="Label" parent="." unique_id=1533179225]
-offset_left = 339.0
-offset_top = 235.0
-offset_right = 514.0
-offset_bottom = 258.0
+offset_left = 54.0
+offset_top = 131.0
+offset_right = 235.0
+offset_bottom = 176.0
 theme_override_font_sizes/font_size = 32
 text = "Select Level"
 
 [node name="GenStartButton" type="Button" parent="." unique_id=530489118]
-visible = false
-offset_left = 750.0
-offset_top = 75.0
-offset_right = 853.0
-offset_bottom = 118.0
+offset_left = 986.0
+offset_top = 157.0
+offset_right = 1089.0
+offset_bottom = 200.0
 text = "Start"
 
+[node name="MapDisplay" parent="." unique_id=407364963 instance=ExtResource("9_6vkx6")]
+position = Vector2(258, 261)
+scale = Vector2(0.3, 0.3)
+
+[node name="LoadingPanel" type="Panel" parent="." unique_id=1168264093]
+offset_left = 349.0
+offset_top = 232.0
+offset_right = 770.0
+offset_bottom = 421.0
+
+[node name="TextureRect" type="TextureRect" parent="LoadingPanel" unique_id=911182717]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 44.0
+offset_right = 365.0
+offset_bottom = 157.0
+texture = SubResource("AnimatedTexture_5ipie")
+
+[connection signal="pressed" from="Panel/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Panel/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Panel/Button3" to="." method="_on_button_3_pressed"]
 [connection signal="pressed" from="GenerateButton" to="." method="_on_generate_button_pressed"]
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="item_selected" from="OptionButton" to="." method="_on_option_button_item_selected"]
 [connection signal="pressed" from="GenStartButton" to="." method="_on_gen_start_button_pressed"]

@@ -1,3 +1,56 @@
 [gd_scene format=3 uid="uid://btpu275xj8gnh"]
 
-[node name="Node2D" type="Node2D" unique_id=726986333]
+[ext_resource type="Script" uid="uid://cihpgmdghihad" path="res://scripts/main_menu.gd" id="1_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://br2lamx5x0xqm" path="res://images/map1_display.png" id="1_ekxnf"]
+[ext_resource type="PackedScene" uid="uid://c3xdr73mcljwc" path="res://scenes/blimp.tscn" id="2_bqqt6"]
+[ext_resource type="FontFile" uid="uid://lxme4vxy5din" path="res://font/Rosemartin-3lpDM.otf" id="4_wu84c"]
+
+[node name="Node2D" type="Node2D" unique_id=726986333 node_paths=PackedStringArray("sprite", "blimp")]
+script = ExtResource("1_bqqt6")
+sprite = NodePath("Sprite2D")
+blimp = NodePath("CharacterBody2D")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1699698676]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=3556965]
+offset_left = 809.0
+offset_top = 64.0
+offset_right = 1115.0
+offset_bottom = 564.0
+
+[node name="StartButton" type="Button" parent="CanvasLayer/Panel" unique_id=1732656689]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Start"
+
+[node name="OptionsButton" type="Button" parent="CanvasLayer/Panel" unique_id=709928978]
+layout_mode = 0
+offset_top = 48.0
+offset_right = 70.0
+offset_bottom = 79.0
+text = "Options"
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1167642302]
+offset_left = 357.0
+offset_top = 62.0
+offset_right = 794.0
+offset_bottom = 207.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_wu84c")
+theme_override_font_sizes/font_size = 96
+text = "Dirigible"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1826792165]
+position = Vector2(511, 331)
+texture = ExtResource("1_ekxnf")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=940968550]
+
+[node name="CharacterBody2D" parent="." unique_id=2013652389 instance=ExtResource("2_bqqt6")]
+position = Vector2(376, 334)
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=1302013436]
+
+[connection signal="pressed" from="CanvasLayer/Panel/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Panel/OptionsButton" to="." method="_on_options_button_pressed"]

@@ -8,3 +8,4 @@ var destination_location : Vector2
 var wind_direction : float
 var wind_speed : float
 var start_height : float
+var display_map : Texture2D

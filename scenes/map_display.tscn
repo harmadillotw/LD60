@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bll1adm1gqyo3"]
+
+[ext_resource type="Script" uid="uid://cum1v2bupxq5" path="res://scripts/map_display.gd" id="1_ilqfu"]
+[ext_resource type="PackedScene" uid="uid://dws83tnupu7fg" path="res://scenes/end_zone.tscn" id="2_dtnn4"]
+[ext_resource type="Shader" uid="uid://bqtpqqqcpgsjg" path="res://shaders/map.gdshader" id="2_ooxac"]
+[ext_resource type="Texture2D" uid="uid://34od2bj4f1n6" path="res://images/dir_base.png" id="3_dtnn4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n1psn"]
+shader = ExtResource("2_ooxac")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/contour_pixel = true
+
+[node name="MapDisplay" type="Node2D" unique_id=407364963 node_paths=PackedStringArray("map_sprite", "start_sprite", "end_zone")]
+script = ExtResource("1_ilqfu")
+map_sprite = NodePath("Sprite2D")
+start_sprite = NodePath("StartSprite2D")
+end_zone = NodePath("end_zone")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1206760147]
+material = SubResource("ShaderMaterial_n1psn")
+
+[node name="end_zone" parent="." unique_id=1363624501 instance=ExtResource("2_dtnn4")]
+
+[node name="StartSprite2D" type="Sprite2D" parent="." unique_id=1055532635]
+texture = ExtResource("3_dtnn4")

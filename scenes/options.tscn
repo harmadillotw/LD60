@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://c214w8c6epetx"]
+
+[ext_resource type="Script" uid="uid://cnamggmlkt3jb" path="res://scripts/options_controller.gd" id="1_c2u1v"]
+
+[node name="Options" type="Node2D" unique_id=567502344]
+script = ExtResource("1_c2u1v")
+
+[node name="Panel" type="Panel" parent="." unique_id=1507733101]
+offset_right = 1143.0
+offset_bottom = 680.0
+
+[node name="ColorPickerButton" type="ColorPickerButton" parent="Panel" unique_id=674781048]
+layout_mode = 0
+offset_left = 759.0
+offset_top = 182.0
+offset_right = 872.0
+offset_bottom = 244.0
+text = "Colour"
+edit_alpha = false
+edit_intensity = false
+
+[node name="TitleLabel" type="Label" parent="Panel" unique_id=55042432]
+layout_mode = 0
+offset_left = 392.0
+offset_top = 21.0
+offset_right = 710.0
+offset_bottom = 132.0
+text = "Options"
+horizontal_alignment = 1
+
+[node name="ContourLabel" type="Label" parent="Panel" unique_id=519070034]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 187.0
+offset_right = 730.0
+offset_bottom = 257.0
+text = "Copntour Colour"
+
+[node name="Button" type="Button" parent="Panel" unique_id=1560267455]
+layout_mode = 0
+offset_left = 534.0
+offset_top = 319.0
+offset_right = 596.0
+offset_bottom = 350.0
+text = "Return"
+
+[connection signal="color_changed" from="Panel/ColorPickerButton" to="." method="_on_color_picker_button_color_changed"]
+[connection signal="pressed" from="Panel/Button" to="." method="_on_button_pressed"]

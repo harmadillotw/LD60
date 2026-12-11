@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b8xkj358m6j1a" path="res://scripts/splash.gd" id="1_10vqf"]
 [ext_resource type="FontFile" uid="uid://lxme4vxy5din" path="res://font/Rosemartin-3lpDM.otf" id="1_86pdq"]
+[ext_resource type="Texture2D" uid="uid://br2lamx5x0xqm" path="res://images/map1_display.png" id="2_4rrho"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ipie"]
 bg_color = Color(0, 0, 0, 1)
@@ -16,12 +17,20 @@ offset_right = 1201.0
 offset_bottom = 691.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_5ipie")
 
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=906877241]
+layout_mode = 0
+offset_right = 1244.0
+offset_bottom = 715.0
+texture = ExtResource("2_4rrho")
+expand_mode = 2
+
 [node name="Label2" type="Label" parent="Panel" unique_id=1321778224]
 layout_mode = 0
 offset_left = 406.0
 offset_top = 502.0
 offset_right = 753.0
 offset_bottom = 547.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "Created by Harmadillo"
 
@@ -31,6 +40,7 @@ offset_left = 357.0
 offset_top = 62.0
 offset_right = 794.0
 offset_bottom = 207.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_86pdq")
 theme_override_font_sizes/font_size = 96
 text = "Dirigible"

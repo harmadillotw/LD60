@@ -1,6 +1,6 @@
 extends Node2D
 
-const pre_main_menu = preload("res://scenes/start_scene.tscn")
+const pre_main_menu = preload("res://scenes/main_menu.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	await get_tree().create_timer(2.0).timeout
